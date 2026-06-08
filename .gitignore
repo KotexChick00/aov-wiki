@@ -102,3 +102,22 @@ LocalSettings.php
 
 # Local database
 /database
+
+# Local assets
+resources/assets/fonts/
+
+skins/Vector/package.json
+skins/Vector/package-lock.json
+**/package.json
+**/package-lock.json
+
+skins/Vector/.*ignore
+skins/Vector/.*rc.json
+skins/Vector/.phpcs.xml
+skins/Vector/.svgo.config.js
+
+skins/Vector/.gitignore
+skins/Vector/.gitreview
+skins/Vector/.nvmrc
+skins/Vector/.phan/
+skins/Vector/**/.eslintrc.json
