@@ -1,0 +1,36 @@
+services:
+  mediawiki:
+    image: mediawiki:1.45.3
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${MW_DOCKER_PORT:-8080}:80"
+    volumes:
+      - ./:/var/www/html
+    environment:
+      MEDIAWIKI_DB_TYPE: mariadb
+      MEDIAWIKI_DB_HOST: db
+      MEDIAWIKI_DB_NAME: ${MEDIAWIKI_DB_NAME:-mediawiki}
+      MEDIAWIKI_DB_USER: ${MEDIAWIKI_DB_USER:-mediawiki}
+      MEDIAWIKI_DB_PASSWORD: ${MEDIAWIKI_DB_PASSWORD:-mediawiki}
+      MW_SERVER: ${MW_SERVER:-http://localhost:8080}
+      MW_SCRIPT_PATH: ${MW_SCRIPT_PATH:-/w}
+
+  db:
+    image: mariadb:12.3
+    environment:
+      MARIADB_DATABASE: ${MEDIAWIKI_DB_NAME:-mediawiki}
+      MARIADB_USER: ${MEDIAWIKI_DB_USER:-mediawiki}
+      MARIADB_PASSWORD: ${MEDIAWIKI_DB_PASSWORD:-mediawiki}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:-rootpass}
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u root -p$$MARIADB_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mariadb-data:
