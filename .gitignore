@@ -98,7 +98,7 @@ docker-compose.override.yml
 .devcontainer/*
 
 # Local configuration files
-LocalSettings.php
+LocalSettings.php*
 
 # Local database
 /database
@@ -121,3 +121,5 @@ skins/Vector/.gitreview
 skins/Vector/.nvmrc
 skins/Vector/.phan/
 skins/Vector/**/.eslintrc.json
+
+
